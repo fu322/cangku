@@ -1,0 +1,666 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南传统戏剧 - 湖南非遗文化</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A', // 中国红作为主色调
+                        secondary: '#D4AF37', // 金色作为辅助色
+                        accent: '#8B4513', // 棕色作为强调色
+                        dark: '#2D2926', // 深棕色作为深色
+                        light: '#F9F5F1', // 米色作为浅色背景
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .gradient-overlay {
+                background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            }
+            .opera-card-hover {
+                transition: all 0.3s ease;
+            }
+            .opera-card-hover:hover {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* 全局样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #F9F5F1;
+        }
+        
+        /* 自定义动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+    
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+
+<body class="font-sans text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-dark/90 bg-blur shadow-lg">
+        <nav class="py-4 px-6 md:px-12 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <span class="text-2xl text-white text-shadow font-serif font-bold">湖南非遗</span>
+                <span class="hidden md:inline-block bg-blue-500/90 text-white text-xs px-2 py-1 rounded-full">AI文创</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors text-shadow">首页</a>
+                <a href="首页.html#about" class="text-white hover:text-secondary transition-colors text-shadow">非遗介绍</a>
+                <a href="首页.html#categories" class="text-white hover:text-secondary transition-colors text-shadow">非遗分类</a>
+                <a href="首页.html#projects" class="text-white hover:text-secondary transition-colors text-shadow">代表项目</a>
+                <a href="首页.html#ai-generator" class="text-white hover:text-secondary transition-colors text-shadow font-medium">AI文创生成</a>
+                <!-- 添加到2222.html的链接 -->
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors text-shadow">AI文创平台</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-dark/95 bg-blur hidden">
+            <div class="flex flex-col space-y-4 p-6">
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">首页</a>
+                <a href="首页.html#about" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">非遗介绍</a>
+                <a href="首页.html#categories" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">非遗分类</a>
+                <a href="首页.html#projects" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">代表项目</a>
+                <a href="首页.html#ai-generator" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700 font-medium">AI文创生成</a>
+                <!-- 添加到2222.html的链接 -->
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">AI文创平台</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="relative pt-24 pb-16 md:py-32 bg-dark overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-search.byteimg.com/obj/labis/d9b9cfc9d0b3bc5532d3d10e2331302a" alt="湖南传统戏剧表演场景" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark/90 to-dark/60"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <!-- 修改此处链接，直接指向首页 -->
+                <a href="首页.html" class="inline-flex items-center text-secondary hover:text-white transition-colors mb-6">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回非遗分类
+                </a>
+                <h1 class="text-[clamp(2rem,6vw,4rem)] font-serif font-bold text-white text-shadow mb-6">
+                    湖南传统戏剧
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-200 mb-8 max-w-2xl">
+                    湖南传统戏剧是湖湘文化的重要组成部分，融合了音乐、舞蹈、文学、美术等多种艺术形式，承载着湖南人民的情感与智慧。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-calendar text-secondary mr-2"></i>
+                        <span class="text-white">传承千年</span>
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-ticket text-secondary mr-2"></i>
+                        <span class="text-white">28项国家级非遗</span>
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-map-marker text-secondary mr-2"></i>
+                        <span class="text-white">遍布三湘四水</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 戏剧概述 -->
+    <section class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-serif font-bold text-dark mb-6">湖南戏剧的历史与特点</h2>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南传统戏剧历史悠久，可追溯至先秦时期的傩戏，经过数千年的发展演变，形成了具有鲜明地方特色的戏剧文化。湖南地处南北文化交汇之地，其戏剧艺术既吸收了中原文化的精华，又融合了南方少数民族的艺术特色。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南戏剧的共同特点是语言生动活泼，富有地方特色；音乐曲调丰富多变，表现力强；表演程式严谨而富有生活气息；题材多取材于民间传说、历史故事和现实生活，具有浓厚的人民性。
+                    </p>
+                    <p class="text-gray-700 mb-8 leading-relaxed">
+                        新中国成立后，湖南戏剧得到了进一步的发展与创新，涌现出一批优秀剧目和表演艺术家，多次在全国性文艺汇演中获奖，为中国戏剧事业的发展做出了重要贡献。
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-music text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-bold text-dark">独特声腔</div>
+                                <div class="text-gray-600">多种曲调体系</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-mask text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-bold text-dark">精美脸谱</div>
+                                <div class="text-gray-600">鲜明人物特征</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://p3-search.byteimg.com/obj/labis/8570d284c67266c72343e2b5635ffcfb" alt="湖南传统戏剧表演" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <div class="text-sm text-gray-500">传承历史</div>
+                        <div class="text-3xl font-bold text-primary">2000+年</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要剧种 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">主要代表性剧种</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统戏剧种类繁多，各具特色，其中湘剧、祁剧、辰河戏等剧种影响深远，是湖南戏剧的瑰宝
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 剧种1 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg opera-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/d9b9cfc9d0b3bc5532d3d10e2331302a" alt="湘剧表演" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">湖南省代表性剧种</span>
+                        <h3 class="text-xl font-bold mb-3">湘剧</h3>
+                        <p class="text-gray-600 mb-4">
+                            湘剧是湖南最具代表性的地方剧种之一，距今已有300多年历史，流行于长沙、湘潭、株洲等湘中地区。其音乐曲调丰富，包括高腔、弹腔、昆曲等多种声腔。
+                        </p>
+                        <p class="text-gray-600">
+                            著名剧目有《琵琶记》《拜月记》《桃花扇》等，表演风格庄重典雅，又不失生活气息。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 剧种2 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg opera-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1050/800/600" alt="祁剧表演" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">祁剧</h3>
+                        <p class="text-gray-600 mb-4">
+                            祁剧又称"祁阳戏"，起源于永州祁阳，距今已有400多年历史，是湖南最古老的剧种之一。流行于湖南、广西、江西等地。
+                        </p>
+                        <p class="text-gray-600">
+                            祁剧音乐高亢激昂，表演粗犷豪放，武功戏尤具特色。代表剧目有《目连传》《精忠传》等。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 剧种3 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg opera-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1070/800/600" alt="辰河戏表演" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">辰河戏</h3>
+                        <p class="text-gray-600 mb-4">
+                            辰河戏主要流行于沅水中上游的辰溪、沅陵、泸溪等地，因辰水而得名。其高腔艺术独具特色，被称为"中国戏剧活化石"。
+                        </p>
+                        <p class="text-gray-600">
+                            代表性剧目《目连戏》规模宏大，表演形式独特，融合了宗教、民俗等多种元素。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 剧种4 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg opera-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1080/800/600" alt="花鼓戏表演" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">广泛流传的民间小戏</span>
+                        <h3 class="text-xl font-bold mb-3">湖南花鼓戏</h3>
+                        <p class="text-gray-600 mb-4">
+                            湖南花鼓戏是湖南各地花鼓戏的总称，包括长沙花鼓戏、岳阳花鼓戏、衡阳花鼓戏等分支，流行于全省各地。
+                        </p>
+                        <p class="text-gray-600">
+                            曲调活泼明快，语言通俗易懂，表演贴近生活，深受群众喜爱。代表剧目有《刘海砍樵》《打铜锣》等。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 剧种5 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg opera-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1090/800/600" alt="巴陵戏表演" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">巴陵戏</h3>
+                        <p class="text-gray-600 mb-4">
+                            巴陵戏原名"巴湘戏"，因流行于岳阳（古称巴陵）一带而得名，距今已有300多年历史，是湖南重要的地方剧种之一。
+                        </p>
+                        <p class="text-gray-600">
+                            巴陵戏音乐吸收了民间音乐精华，表演风格朴实大方，代表剧目有《打严嵩》《九子鞭》等。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 剧种6 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg opera-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1100/800/600" alt="苗剧表演" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">少数民族剧种</span>
+                        <h3 class="text-xl font-bold mb-3">苗剧</h3>
+                        <p class="text-gray-600 mb-4">
+                            苗剧是在苗族民间歌舞基础上发展起来的少数民族剧种，流行于湘西苗族聚居区，具有浓郁的民族特色。
+                        </p>
+                        <p class="text-gray-600">
+                            苗剧音乐以苗族民歌为基础，表演融入了苗族舞蹈动作，多反映苗族人民的生活和历史传说。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 艺术特色 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">湖南戏剧的艺术特色</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统戏剧在长期发展过程中形成了独特的艺术风格和表演体系
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-serif font-semibold mb-6 text-dark">音乐与唱腔</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南戏剧音乐丰富多彩，不同剧种有其独特的声腔体系。高腔是湖南戏剧中最具特色的声腔之一，不用管弦伴奏，仅以锣鼓击节，人声帮腔，具有古朴雄浑的风格。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        弹腔（又称皮黄）在湖南戏剧中应用广泛，分为南路（二黄）和北路（西皮），曲调优美动听，表现力强。此外，还有昆曲、民间小调等多种曲调，共同构成了湖南戏剧丰富的音乐世界。
+                    </p>
+                    <div class="bg-white p-5 rounded-lg shadow-md">
+                        <div class="flex items-start">
+                            <div class="text-primary text-2xl mr-4 mt-1">
+                                <i class="fa fa-quote-left"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-700 italic">
+                                    "湖南戏剧音乐融合了楚地巫音、民间歌谣和各地戏曲音乐的精华，形成了既高亢激昂又委婉动人的独特风格。"
+                                </p>
+                                <p class="text-gray-500 mt-3">— 中国戏曲理论家 张庚</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="https://p3-search.byteimg.com/obj/labis/38c3d12956659ae6660c77e6c26a191a" alt="湖南戏剧乐器演奏" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://p3-search.byteimg.com/obj/labis/819ec8f506ae0a4c4283da80006ae72c" alt="湖南戏剧表演" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-serif font-semibold mb-6 text-dark">表演与程式</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南戏剧表演讲究程式规范，同时又注重生活化和情感表达。角色分为生、旦、净、丑等行当，每个行当都有其独特的表演程式和技巧。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南戏剧的武功戏独具特色，尤以祁剧的武打最为著名，动作矫健有力，惊险刺激。此外，湖南戏剧的脸谱艺术也十分发达，不同颜色和图案代表不同的人物性格和身份。
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-6">
+                        <div class="flex-1 bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-male"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">生行</h4>
+                            <p class="text-gray-600 text-sm">男性角色，分老生、小生等</p>
+                        </div>
+                        <div class="flex-1 bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-female"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">旦行</h4>
+                            <p class="text-gray-600 text-sm">女性角色，分正旦、花旦等</p>
+                        </div>
+                        <div class="flex-1 bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-user-circle"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">净行</h4>
+                            <p class="text-gray-600 text-sm">花脸角色，多为性格鲜明的人物</p>
+                        </div>
+                        <div class="flex-1 bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-smile-o"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">丑行</h4>
+                            <p class="text-gray-600 text-sm">喜剧角色，风趣幽默</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经典剧目 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">经典剧目赏析</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统戏剧留下了许多脍炙人口的经典剧目，这些作品具有很高的艺术价值和文化内涵
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 剧目1 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/pgc-image/ee6d818ce6464647a27ef38dec3c0183" alt="《刘海砍樵》剧照" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                            <div class="p-4 w-full">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white text-sm">花鼓戏</span>
+                                    <button class="w-10 h-10 bg-primary/90 hover:bg-primary rounded-full flex items-center justify-center text-white transition-colors">
+                                        <i class="fa fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">《刘海砍樵》</h4>
+                        <p class="text-gray-600 text-sm mb-3">
+                            湖南花鼓戏经典剧目，讲述了樵夫刘海与狐仙胡秀英的爱情故事。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded-full">民间传说</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 剧目2 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/d71f373518911453945416dcaec8c55e" alt="《琵琶记》剧照" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                            <div class="p-4 w-full">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white text-sm">湘剧</span>
+                                    <button class="w-10 h-10 bg-primary/90 hover:bg-primary rounded-full flex items-center justify-center text-white transition-colors">
+                                        <i class="fa fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">《琵琶记》</h4>
+                        <p class="text-gray-600 text-sm mb-3">
+                            湘剧传统剧目，改编自元代高明的同名南戏，讲述了蔡伯喈与赵五娘的故事。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded-full">古典名剧</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 剧目3 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/pgc-image/b023d9533f7f45348cd53f3330d0097d" alt="《目连传》剧照" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                            <div class="p-4 w-full">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white text-sm">辰河戏</span>
+                                    <button class="w-10 h-10 bg-primary/90 hover:bg-primary rounded-full flex items-center justify-center text-white transition-colors">
+                                        <i class="fa fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">《目连传》</h4>
+                        <p class="text-gray-600 text-sm mb-3">
+                            辰河戏经典剧目，规模宏大，融合了宗教、民俗等元素，被判为"中国戏剧活化石"。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded-full">宗教题材</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 剧目4 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/5ecc28086685344d68d6adb2ed46c3e8" alt="《打铜锣》剧照" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                            <div class="p-4 w-full">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white text-sm">花鼓戏</span>
+                                    <button class="w-10 h-10 bg-primary/90 hover:bg-primary rounded-full flex items-center justify-center text-white transition-colors">
+                                        <i class="fa fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-2">《打铜锣》</h4>
+                        <p class="text-gray-600 text-sm mb-3">
+                            现代花鼓戏代表作，反映农村生活，语言生动幽默，深受群众喜爱。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded-full">现代题材</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold mb-6">湖南非遗</h3>
+                    <p class="text-gray-400 mb-6">
+                        传承千年文脉，守护文化根魂，让湖南非物质文化遗产在新时代焕发新的生机。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-qq"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-green-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-wechat"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="首页.html" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="首页.html#about" class="text-gray-400 hover:text-white transition-colors">非遗介绍</a></li>
+                        <li><a href="首页.html#categories" class="text-gray-400 hover:text-white transition-colors">非遗分类</a></li>
+                        <li><a href="首页.html#projects" class="text-gray-400 hover:text-white transition-colors">代表项目</a></li>
+                        <li><a href="首页.html#ai-generator" class="text-gray-400 hover:text-white transition-colors">AI文创生成</a></li>
+                        <li><a href="首页.html#visit" class="text-gray-400 hover:text-white transition-colors">参观体验</a></li>
+                    </ul>
+                </div>
+                
+
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">湖南省长沙市</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 invisible z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        menuBtn.addEventListener('click', function() {
+            if (menuOpen) {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+            }
+            menuOpen = !menuOpen;
+        });
+        
+        // 关闭移动菜单当点击菜单项
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                menuOpen = false;
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('section > div > div');
+            
+            fadeElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('animate-fadeIn');
+                }, 100 * index);
+            });
+        });
+    </script>
+
+
+    
+    </body></html>

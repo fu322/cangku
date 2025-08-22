@@ -1,0 +1,605 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南传统手工艺 - 湖南非遗文化</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A', // 中国红作为主色调
+                        secondary: '#D4AF37', // 金色作为辅助色
+                        accent: '#8B4513', // 棕色作为强调色
+                        dark: '#2D2926', // 深棕色作为深色
+                        light: '#F9F5F1', // 米色作为浅色背景
+                        ai: '#3B82F6', // AI功能相关的蓝色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .gradient-overlay {
+                background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            }
+            .craft-card-hover {
+                transition: all 0.3s ease;
+            }
+            .craft-card-hover:hover {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* 全局样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #F9F5F1;
+        }
+        
+        /* 自定义动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+    
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+
+<body class="font-sans text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-dark/90 bg-blur shadow-lg">
+        <nav class="py-4 px-6 md:px-12 flex justify-between items-center">
+            <a href="首页.html" class="flex items-center space-x-2">
+                <span class="text-2xl text-white text-shadow font-serif font-bold">湖南非遗</span>
+                <span class="hidden md:inline-block bg-ai/90 text-white text-xs px-2 py-1 rounded-full">AI文创</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors text-shadow">首页</a>
+                <a href="首页.html#about" class="text-white hover:text-secondary transition-colors text-shadow">非遗介绍</a>
+                <a href="首页.html#categories" class="text-white hover:text-secondary transition-colors text-shadow">非遗分类</a>
+                <a href="首页.html#projects" class="text-white hover:text-secondary transition-colors text-shadow">代表项目</a>
+                <a href="首页.html#ai-generator" class="text-white hover:text-secondary transition-colors text-shadow font-medium">AI文创生成</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-dark/95 bg-blur hidden">
+            <div class="flex flex-col space-y-4 p-6">
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">首页</a>
+                <a href="首页.html#about" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">非遗介绍</a>
+                <a href="首页.html#categories" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">非遗分类</a>
+                <a href="首页.html#projects" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">代表项目</a>
+                <a href="首页.html#ai-generator" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700 font-medium">AI文创生成</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="relative pt-24 pb-16 md:py-32 bg-dark overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-search.byteimg.com/obj/labis/31edfceae01f761a8170c3dd7a0ef403" alt="湖南传统手工艺展示" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark/90 to-dark/60"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <a href="首页.html" class="inline-flex items-center text-secondary hover:text-white transition-colors mb-6">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+                <h1 class="text-[clamp(2rem,6vw,4rem)] font-serif font-bold text-white text-shadow mb-6">
+                    湖南传统手工艺
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-200 mb-8 max-w-2xl">
+                    湖南传统手工艺历史悠久，技艺精湛，是湖湘文化的重要载体，凝聚着湖南人民的智慧与创造力
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-history text-secondary mr-2"></i>
+                        <span class="text-white">千年传承</span>
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-certificate text-secondary mr-2"></i>
+                        <span class="text-white">30+项国家级非遗</span>
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-globe text-secondary mr-2"></i>
+                        <span class="text-white">享誉国际</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 手工艺概述 -->
+    <section class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-serif font-bold text-dark mb-6">匠心传承的手工艺术</h2>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南传统手工艺种类繁多，技艺精湛，蕴含着深厚的文化底蕴和独特的审美价值。从精美的湘绣到绚丽的醴陵釉下五彩瓷，从巧夺天工的苗族银饰到古朴典雅的竹编，每一件作品都凝聚着匠人的心血与智慧。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        这些传统手工艺不仅是日常生活用品，更是承载着湖南人民生活方式、审美情趣和文化记忆的艺术瑰宝，在新时代依然焕发着独特的魅力。
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-diamond text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-bold text-dark">精湛技艺</div>
+                                <div class="text-gray-600">世代相传的手艺</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-paint-brush text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-bold text-dark">独特风格</div>
+                                <div class="text-gray-600">浓郁的地方特色</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://p3-search.byteimg.com/obj/labis/8570d284c67266c72343e2b5635ffcfb" alt="湖南传统手工艺制作" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <div class="text-sm text-gray-500">传承技艺</div>
+                        <div class="text-3xl font-bold text-primary">100+种</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要手工艺种类 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">代表性传统手工艺</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统手工艺门类齐全，各具特色，其中湘绣、醴陵釉下五彩瓷、苗族银饰等享誉中外
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 手工艺1 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg craft-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/31edfceae01f761a8170c3dd7a0ef403" alt="湘绣作品" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">中国四大名绣之一</span>
+                        <h3 class="text-xl font-bold mb-3">湘绣</h3>
+                        <p class="text-gray-600 mb-4">
+                            湘绣是中国四大名绣之一，距今已有2000多年历史，以针法细腻、色彩鲜明、图案生动著称，尤其擅长绣制狮、虎等动物，有"绣花能生香，绣鸟能听声，绣虎能奔跑，绣人能传神"的美誉。
+                        </p>
+                        <p class="text-gray-600">
+                            湘绣以长沙为中心，吸收了苏绣、粤绣的优点，形成了自己独特的风格，2006年被列入第一批国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 手工艺2 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg craft-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/118/800/600" alt="醴陵釉下五彩瓷" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">醴陵釉下五彩瓷</h3>
+                        <p class="text-gray-600 mb-4">
+                            醴陵釉下五彩瓷是湖南醴陵特产，始于清光绪年间，以"白如玉、明如镜、薄如纸、声如磬"闻名，采用"三烧制"工艺，色彩明快，晶莹润泽，永不褪色。
+                        </p>
+                        <p class="text-gray-600">
+                            醴陵瓷曾多次作为国礼赠送外国元首，被誉为"东方陶瓷艺术的高峰"，2008年被列入国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 手工艺3 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg craft-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/152/800/600" alt="苗族银饰" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">少数民族工艺</span>
+                        <h3 class="text-xl font-bold mb-3">苗族银饰</h3>
+                        <p class="text-gray-600 mb-4">
+                            湘西苗族银饰工艺历史悠久，工序复杂，包括吹、压、錾、刻、镶等30多道工序，制作的银冠、银花、银锁等饰品造型精美，寓意吉祥，是苗族文化的重要象征。
+                        </p>
+                        <p class="text-gray-600">
+                            苗族银饰不仅是装饰品，更承载着苗族的历史记忆、宗教信仰和审美观念，2006年被列入国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 手工艺4 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg craft-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/129/800/600" alt="土家族织锦" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">土家族织锦（西兰卡普）</h3>
+                        <p class="text-gray-600 mb-4">
+                            西兰卡普是土家族传统手工织锦，以其独特的"通经断纬"工艺和丰富的图案著称，色彩艳丽，寓意深刻，主要用于服饰、被面、壁挂等。
+                        </p>
+                        <p class="text-gray-600">
+                            土家族有"女儿会织锦，方为巧姑娘"的说法，西兰卡普是土家族文化的重要载体，2006年被列入国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 手工艺5 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg craft-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/175/800/600" alt="宝庆竹刻" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">宝庆竹刻</h3>
+                        <p class="text-gray-600 mb-4">
+                            宝庆竹刻产于邵阳（古称宝庆），始于明代，以楠竹为原料，采用阴刻、阳刻、浮雕等多种技法，制作的笔筒、茶具、摆件等作品古朴典雅，独具韵味。
+                        </p>
+                        <p class="text-gray-600">
+                            宝庆竹刻集诗、书、画、刻于一体，具有极高的艺术价值，2006年被列入第一批国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 手工艺6 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg craft-card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/133/800/600" alt="菊花石雕" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">浏阳菊花石雕</h3>
+                        <p class="text-gray-600 mb-4">
+                            浏阳菊花石雕是中国唯一的石质花卉雕刻，利用浏阳特产的菊花石（石中天然形成菊花状纹理）精心雕琢而成，题材多为山水、花鸟等，造型自然逼真。
+                        </p>
+                        <p class="text-gray-600">
+                            菊花石雕始于清乾隆年间，被誉为"国宝"，2008年被列入国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工艺特色 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">传统手工艺的艺术特色</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统手工艺在长期发展中形成了独特的艺术风格和制作技艺
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                <div>
+                    <h3 class="text-2xl font-serif font-semibold mb-6 text-dark">材料与技艺</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南传统手工艺注重就地取材，充分利用当地的自然资源，如湘绣采用本地优质蚕丝，醴陵瓷使用当地高岭土，苗族银饰则以纯银为原料。在技艺上，讲究"慢工出细活"，许多工艺需要经过数十道甚至上百道工序才能完成。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        匠人们通过口传心授，将技艺代代相传，形成了一套完整而严谨的制作体系，这些精湛的技艺是湖南传统手工艺的灵魂所在。
+                    </p>
+                    <div class="bg-white p-5 rounded-lg shadow-md">
+                        <div class="flex items-start">
+                            <div class="text-primary text-2xl mr-4 mt-1">
+                                <i class="fa fa-quote-left"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-700 italic">
+                                    "湖南手工艺人以自然为师，以匠心为魂，将平凡材料化为艺术珍品，每一件作品都凝聚着对生活的热爱和对美的追求。"
+                                </p>
+                                <p class="text-gray-500 mt-3">— 湖南工艺美术大师 刘爱云</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://p3-search.byteimg.com/obj/labis/38c3d12956659ae6660c77e6c26a191a" alt="手工艺制作技艺" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <img src="https://p3-search.byteimg.com/obj/labis/819ec8f506ae0a4c4283da80006ae72c" alt="手工艺图案与寓意" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h3 class="text-2xl font-serif font-semibold mb-6 text-dark">图案与寓意</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南传统手工艺的图案设计丰富多样，多取材于自然景物、历史故事、民间传说等，寄托了人们对美好生活的向往。如湘绣常用牡丹象征富贵，醴陵瓷喜用莲花寓意清廉，苗族银饰多用龙凤图案象征吉祥。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        这些图案不仅具有装饰性，更承载着深厚的文化内涵和民族情感，是湖南传统文化的重要组成部分。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-leaf"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">自然意象</h4>
+                            <p class="text-gray-600 text-sm">花草树木、飞禽走兽</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-history"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">历史故事</h4>
+                            <p class="text-gray-600 text-sm">经典传说、历史事件</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-heart"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">吉祥寓意</h4>
+                            <p class="text-gray-600 text-sm">祈福纳祥、美好生活</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-users"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">民族风情</h4>
+                            <p class="text-gray-600 text-sm">民俗活动、生活场景</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 现代创新 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">传统手工艺的现代创新</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统手工艺在传承中创新，与现代设计和科技相结合，焕发出新的生命力
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/180/800/600" alt="传统与现代融合设计" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-lightbulb-o text-ai text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">设计创新</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            将传统工艺与现代设计理念相结合，开发出符合现代审美的新产品，如湘绣服饰、醴陵瓷现代家居用品等，让传统手工艺融入现代生活。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/160/800/600" alt="AI文创设计" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-magic text-ai text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">AI技术应用</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            利用人工智能技术辅助设计，结合传统工艺元素生成新的创意作品，拓展了传统手工艺的创作边界和应用领域。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/192/800/600" alt="非遗电商平台" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-shopping-bag text-ai text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">电商与传播</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            通过电子商务平台和新媒体传播，让传统手工艺品走向更广阔的市场，同时也让更多人了解和喜爱湖南传统手工艺文化。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="首页.html#ai-generator" class="inline-block bg-ai hover:bg-ai/90 text-white px-8 py-3 rounded-md text-lg transition-all hover:shadow-lg">
+                    <i class="fa fa-magic mr-2"></i> 尝试AI生成手工艺设计
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold mb-6">湖南非遗</h3>
+                    <p class="text-gray-400 mb-6">
+                        传承千年文脉，守护文化根魂，让湖南非物质文化遗产在新时代焕发新的生机。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-qq"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-green-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-wechat"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="首页.html" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="首页.html#about" class="text-gray-400 hover:text-white transition-colors">非遗介绍</a></li>
+                        <li><a href="首页.html#categories" class="text-gray-400 hover:text-white transition-colors">非遗分类</a></li>
+                        <li><a href="首页.html#projects" class="text-gray-400 hover:text-white transition-colors">代表项目</a></li>
+                        <li><a href="首页.html#ai-generator" class="text-gray-400 hover:text-white transition-colors">AI文创生成</a></li>
+                        <li><a href="首页.html#visit" class="text-gray-400 hover:text-white transition-colors">参观体验</a></li>
+                    </ul>
+                </div>
+                
+
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">湖南省长沙市</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 invisible z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        menuBtn.addEventListener('click', function() {
+            if (menuOpen) {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+            }
+            menuOpen = !menuOpen;
+        });
+        
+        // 关闭移动菜单当点击菜单项
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                menuOpen = false;
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('section > div > div');
+            
+            fadeElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('animate-fadeIn');
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>

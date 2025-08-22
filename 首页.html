@@ -1,0 +1,1058 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南非遗文化 - AI文创生成平台</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 引入Three.js用于3D预览 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A', // 中国红作为主色调
+                        secondary: '#D4AF37', // 金色作为辅助色
+                        accent: '#8B4513', // 棕色作为强调色
+                        dark: '#2D2926', // 深棕色作为深色
+                        light: '#F9F5F1', // 米色作为浅色背景
+                        ai: '#3B82F6', // AI功能相关的蓝色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .gradient-overlay {
+                background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            }
+        }
+        
+        /* 全局样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #F9F5F1;
+        }
+        
+        /* 自定义动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+    </style>
+    
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+
+<body class="font-sans text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+        <nav class="bg-transparent py-4 px-6 md:px-12 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-2xl text-white text-shadow font-serif font-bold">湖南非遗</span>
+                <span class="hidden md:inline-block bg-ai/90 text-white text-xs px-2 py-1 rounded-full">AI文创</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="2222.html" class="text-white hover:text-secondary transition-colors text-shadow">首页</a>
+                <a href="#about" class="text-white hover:text-secondary transition-colors text-shadow">非遗介绍</a>
+                <a href="湖南非遗项目.html#projects" class="text-white hover:text-secondary transition-colors text-shadow">代表项目</a>
+                <a href="#ai-generator" class="text-white hover:text-secondary transition-colors text-shadow font-medium">AI文创生成</a>
+
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-dark/95 bg-blur hidden">
+            <div class="flex flex-col space-y-4 p-6">
+                <a href="2222.html" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">首页</a>
+                <a href="#about" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">非遗介绍</a>
+                <a href="湖南非遗项目.html#projects" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">代表项目</a>
+                <a href="#ai-generator" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700 font-medium">AI文创生成</a>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/175/1920/1080" alt="湖南凤凰古城吊脚楼与传统建筑" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/60"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-serif font-bold text-white text-shadow mb-6 animate-fadeIn">
+                湖南非物质文化遗产
+            </h1>
+            <p class="text-[clamp(1rem,3vw,1.5rem)] text-white text-shadow max-w-3xl mx-auto mb-10 animate-fadeIn delay-200">
+                传承千年文脉，融合现代科技，AI助力非遗创新
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fadeIn delay-400">
+                <a href="#ai-generator" class="bg-ai hover:bg-ai/90 text-white px-8 py-3 rounded-md text-lg transition-all hover:shadow-lg flex items-center justify-center">
+                    <i class="fa fa-magic mr-2"></i> AI生成文创
+                </a>
+                <a href="#about" class="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-md text-lg transition-all">
+                    了解非遗文化
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <a href="#about" class="text-3xl">
+                <i class="fa fa-angle-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 关于湖南非遗 -->
+    <section id="about" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">湖南非遗概览</h2>
+                <div class="w-24 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-2xl font-serif font-semibold mb-6 text-dark">源远流长的湖湘文化瑰宝</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南历史悠久，文化底蕴深厚，拥有丰富多样的非物质文化遗产。截至目前，湖南共有联合国教科文组织人类非物质文化遗产代表作3项，国家级非物质文化遗产代表性项目137项，省级项目324项。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        这些非遗项目涵盖了民间文学、传统音乐、传统舞蹈、传统戏剧、曲艺、传统体育、游艺与杂技、传统美术、传统技艺、传统医药、民俗等多个领域，构成了湖南独特的文化标识。
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                                <i class="fa fa-trophy text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-dark">3</div>
+                                <div class="text-gray-600">联合国非遗项目</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                                <i class="fa fa-star text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-dark">137</div>
+                                <div class="text-gray-600">国家级非遗项目</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                                <i class="fa fa-users text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-dark">200+</div>
+                                <div class="text-gray-600">国家级传承人</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 relative">
+                    <img src="https://p3-search.byteimg.com/obj/labis/5ea75ed2761eaa8ef522d9e4bc9ac7a8" alt="湖南非遗传承人展示传统工艺" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <div class="text-3xl font-bold text-primary">137+</div>
+                        <div class="text-gray-600">国家级非遗项目</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 非遗分类 -->
+    <section id="categories" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">非遗分类</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南非物质文化遗产种类繁多，涵盖多个领域，每一类都承载着独特的历史记忆和文化价值
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 分类1 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/8570d284c67266c72343e2b5635ffcfb" alt="湖南传统戏剧表演" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-music text-primary text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">传统戏剧</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">包括湘剧、祁剧、辰河戏等多个地方戏剧种，历史悠久，表演风格独特。</p>
+                        <a href="湖南传统戏剧.html" class="text-primary hover:text-primary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 分类2 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/31edfceae01f761a8170c3dd7a0ef403" alt="湘绣传统手工艺制作" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-paint-brush text-primary text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">传统手工艺</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">如湘绣、醴陵釉下五彩瓷、苗族银饰等，工艺精湛，享誉中外。</p>
+                        <a href="湖南传统手工艺.html" class="text-primary hover:text-primary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 分类3 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/7a93316036e9f6bcc30e69025b5186a2" alt="土家族传统舞蹈表演" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-music text-primary text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">传统音乐舞蹈</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">包括土家族打溜子、苗族鼓舞、侗族大歌等民族特色音乐舞蹈。</p>
+                        <a href="湖南2传统音乐舞蹈.html" class="text-primary hover:text-primary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 分类4 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/d73e7c8788a7cd2da0aa3be1f4e0dfd6" alt="湖南端午龙舟民俗活动" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-calendar text-primary text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">民俗活动</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">如汨罗江畔端午习俗、苗族赶秋、土家族舍巴日等传统节庆活动。</p>
+                        <a href="湖南民俗活动.html" class="text-primary hover:text-primary/80 font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 分类统计图表 -->
+            <div class="mt-20 bg-light p-6 md:p-10 rounded-xl shadow-md">
+                <h3 class="text-2xl font-serif font-semibold mb-8 text-center">湖南非遗项目分类统计</h3>
+                <div class="h-80">
+                    <canvas id="heritageChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 代表性非遗项目 -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">湖南省代表性非遗项目</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南拥有众多具有代表性的非遗项目，这些项目是湖湘文化的重要组成部分，展现了湖南人民的智慧与创造力
+                </p>
+            </div>
+            
+            <!-- 联合国非遗项目 -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-serif font-semibold mb-8 text-center">湖南省非物质文化遗产</h3>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 项目1 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://p3-search.byteimg.com/obj/tos-cn-i-qvj2lq49k0/3a738cc8664e473b8d7962a7e97dc7c3" alt="汨罗江畔端午习俗" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-medium">非遗</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">汨罗江畔端午习俗</h4>
+                            <p class="text-gray-600 mb-4">
+                                汨罗是屈原的投江之地，这里的端午习俗保留了最完整的形式，包括龙舟竞渡、裹粽子、挂艾草、纪念屈原等活动。
+                            </p>
+
+                        </div>
+                    </div>
+                    
+                    <!-- 项目2 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://p3-search.byteimg.com/obj/pgc-image/1533993273976cf5fb1db88" alt="中国剪纸（湖南剪纸）" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-medium">非遗</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">中国剪纸（湖南剪纸）</h4>
+                            <p class="text-gray-600 mb-4">
+                                湖南剪纸风格独特，题材广泛，融合了湘楚文化特色，多用于节庆装饰、婚丧嫁娶等场合，具有浓厚的地方特色。
+                            </p>
+
+                        </div>
+                    </div>
+                    
+                    <!-- 项目3 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://p3-search.byteimg.com/obj/labis/e47c8d47d0b964663be1dd7a78ecff0e" alt="龙舟节（溆浦）" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-medium">非遗</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">龙舟节（溆浦）</h4>
+                            <p class="text-gray-600 mb-4">
+                                溆浦龙舟节历史悠久，龙舟造型独特，比赛形式多样，保留了许多古老的仪式和习俗，是中国龙舟文化的重要代表。
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 国家级非遗项目 -->
+            <div>
+                <h3 class="text-2xl font-serif font-semibold mb-8 text-center">国家级非物质文化遗产</h3>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <!-- 湘绣项目 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://p3-search.byteimg.com/obj/labis/31edfceae01f761a8170c3dd7a0ef403" alt="湘绣作品展示" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-medium">国家级</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">湘绣</h4>
+                            <p class="text-gray-600 mb-4">
+                                湘绣是中国四大名绣之一，以其精湛的工艺和独特的艺术风格闻名于世，代表作品有《狮》《虎》等。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 湘剧项目 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://p3-search.byteimg.com/obj/labis/8570d284c67266c72343e2b5635ffcfb" alt="湘剧表演" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-medium">国家级</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">湘剧</h4>
+                            <p class="text-gray-600 mb-4">
+                                湘剧是湖南省的传统戏曲剧种，融合了高腔、低牌子、昆腔、弹腔等多种声腔，具有浓郁的地方特色。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 醴陵釉下五彩瓷项目 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://p3-search.byteimg.com/obj/tos-cn-i-3ihgo2du1o/062210522082415f890054b33915900e" alt="醴陵釉下五彩瓷" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-medium">国家级</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">醴陵釉下五彩瓷</h4>
+                            <p class="text-gray-600 mb-4">
+                                醴陵釉下五彩瓷以其独特的五彩装饰工艺和精湛的制作技艺著称，色彩艳丽，具有很高的艺术价值。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 土家族打溜子项目 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="https://p3-search.byteimg.com/obj/labis/7a93316036e9f6bcc30e69025b5186a2" alt="土家族打溜子表演" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-secondary text-dark px-3 py-1 rounded-full text-sm font-medium">国家级</div>
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">土家族打溜子</h4>
+                            <p class="text-gray-600 mb-4">
+                                土家族打溜子是土家族传统音乐的重要组成部分，以其独特的打击乐演奏形式和丰富的文化内涵著称。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-10">
+                    <a href="湖南非遗项目.html#projects" class="inline-block bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-md transition-all hover:shadow-lg">
+                        查看全部非遗项目 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI文创生成器 -->
+    <section id="ai-generator" class="py-20 bg-gradient-to-b from-gray-900 to-dark text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold mb-4">AI文创生成器</h2>
+                <div class="w-24 h-1 bg-ai mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    描述您想要的文创产品，AI将结合湖南非遗元素为您生成独特设计，并支持3D打印输出
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-10 items-start">
+                <!-- 输入区域 -->
+                <div class="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm">
+                    <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                        <i class="fa fa-pencil-square-o text-ai mr-3"></i> 描述您的创意
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <label for="heritage-style" class="block text-gray-300 mb-2 font-medium">选择非遗风格:</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <div class="relative">
+                                <input type="radio" id="style1" name="heritage-style" value="湘绣" class="peer sr-only" checked="">
+                                <label for="style1" class="block border-2 border-gray-700 rounded-lg p-3 text-center cursor-pointer hover:border-ai transition-colors peer-checked:border-ai peer-checked:bg-ai/10">
+                                    <span class="font-medium">湘绣</span>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="radio" id="style2" name="heritage-style" value="醴陵瓷" class="peer sr-only">
+                                <label for="style2" class="block border-2 border-gray-700 rounded-lg p-3 text-center cursor-pointer hover:border-ai transition-colors peer-checked:border-ai peer-checked:bg-ai/10">
+                                    <span class="font-medium">醴陵瓷</span>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="radio" id="style3" name="heritage-style" value="湖南剪纸" class="peer sr-only">
+                                <label for="style3" class="block border-2 border-gray-700 rounded-lg p-3 text-center cursor-pointer hover:border-ai transition-colors peer-checked:border-ai peer-checked:bg-ai/10">
+                                    <span class="font-medium">湖南剪纸</span>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="radio" id="style4" name="heritage-style" value="苗族银饰" class="peer sr-only">
+                                <label for="style4" class="block border-2 border-gray-700 rounded-lg p-3 text-center cursor-pointer hover:border-ai transition-colors peer-checked:border-ai peer-checked:bg-ai/10">
+                                    <span class="font-medium">苗族银饰</span>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="radio" id="style5" name="heritage-style" value="土家族织锦" class="peer sr-only">
+                                <label for="style5" class="block border-2 border-gray-700 rounded-lg p-3 text-center cursor-pointer hover:border-ai transition-colors peer-checked:border-ai peer-checked:bg-ai/10">
+                                    <span class="font-medium">土家族织锦</span>
+                                </label>
+                            </div>
+                            <div class="relative">
+                                <input type="radio" id="style6" name="heritage-style" value="综合风格" class="peer sr-only">
+                                <label for="style6" class="block border-2 border-gray-700 rounded-lg p-3 text-center cursor-pointer hover:border-ai transition-colors peer-checked:border-ai peer-checked:bg-ai/10">
+                                    <span class="font-medium">综合风格</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="product-type" class="block text-gray-300 mb-2 font-medium">产品类型:</label>
+                        <select id="product-type" class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ai">
+                            <option value="摆件">装饰摆件</option>
+                            <option value="茶具">茶具</option>
+                            <option value="首饰">首饰</option>
+                            <option value="文具">文具</option>
+                            <option value="服饰">服饰配件</option>
+                            <option value="家居">家居用品</option>
+                            <option value="custom">自定义</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="description" class="block text-gray-300 mb-2 font-medium">详细描述您的想法 (例如：带有苗族银饰纹样的茶杯，风格简约现代):</label>
+                        <textarea id="description" rows="5" class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ai" placeholder="请描述您想要的文创产品特征、用途、风格等..."></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-300 mb-2 font-medium">示例提示:</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="bg-gray-700/50 rounded-lg p-3 text-sm cursor-pointer hover:bg-gray-700 transition-colors example-prompt">
+                                融合湘绣花鸟图案的书签，适合日常使用
+                            </div>
+                            <div class="bg-gray-700/50 rounded-lg p-3 text-sm cursor-pointer hover:bg-gray-700 transition-colors example-prompt">
+                                带有龙舟纹样的醴陵瓷茶杯，现代简约风格
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="generate-btn" class="w-full bg-ai hover:bg-ai/90 text-white font-medium py-3 px-6 rounded-lg transition-all flex items-center justify-center">
+                        <i class="fa fa-magic mr-2"></i> 生成文创设计
+                    </button>
+                </div>
+                
+                <!-- 输出区域 -->
+                <div class="bg-gray-800/50 rounded-xl overflow-hidden backdrop-blur-sm h-full flex flex-col">
+                    <div class="p-6 md:p-8 border-b border-gray-700">
+                        <h3 class="text-2xl font-semibold mb-2 flex items-center">
+                            <i class="fa fa-cube text-ai mr-3"></i> 生成结果预览
+                        </h3>
+                        <p class="text-gray-400 text-sm" id="result-status">请输入您的创意并点击生成按钮</p>
+                    </div>
+                    
+                    <!-- 加载状态 -->
+                    <div id="loading-state" class="flex-1 flex flex-col items-center justify-center p-6 hidden">
+                        <div class="w-20 h-20 border-4 border-gray-700 border-t-ai rounded-full animate-spin-slow mb-6"></div>
+                        <p class="text-gray-300 text-center">AI正在结合湖南非遗元素生成设计...</p>
+                        <p class="text-gray-400 text-sm mt-2">这可能需要30-60秒时间</p>
+                    </div>
+                    
+                    <!-- 初始状态 -->
+                    <div id="initial-state" class="flex-1 flex flex-col items-center justify-center p-6">
+                        <div class="w-40 h-40 bg-gray-700/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fa fa-image text-6xl text-gray-500"></i>
+                        </div>
+                        <p class="text-gray-400 text-center">设计结果将在这里显示</p>
+                    </div>
+                    
+                    <!-- 结果状态 -->
+                    <div id="result-state" class="flex-1 flex flex-col p-6 hidden">
+                        <div class="relative rounded-lg overflow-hidden bg-gray-900 mb-6 flex-1 min-h-[300px]">
+                            <div id="model-container" class="w-full h-full"></div>
+                            <div class="absolute top-3 right-3 flex space-x-2">
+                                <button class="bg-black/50 hover:bg-black/70 p-2 rounded-full text-white transition-colors" id="rotate-model">
+                                    <i class="fa fa-refresh"></i>
+                                </button>
+                                <button class="bg-black/50 hover:bg-black/70 p-2 rounded-full text-white transition-colors" id="zoom-in">
+                                    <i class="fa fa-search-plus"></i>
+                                </button>
+                                <button class="bg-black/50 hover:bg-black/70 p-2 rounded-full text-white transition-colors" id="zoom-out">
+                                    <i class="fa fa-search-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold mb-2">设计说明</h4>
+                            <div class="bg-gray-700/30 rounded-lg p-4 text-gray-300" id="design-description">
+                                这是一个融合湘绣传统花鸟纹样的书签设计，采用了湘绣中经典的"鬅毛针"针法表现鸟类羽毛，色彩上选用了湖湘文化中具有代表性的红色与金色搭配，既保留了传统非遗的韵味，又符合现代审美需求。
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-3">
+                            <button class="flex-1 bg-ai hover:bg-ai/90 text-white font-medium py-3 px-4 rounded-lg transition-all flex items-center justify-center">
+                                <i class="fa fa-download mr-2"></i> 下载3D模型
+                            </button>
+                            <button class="flex-1 bg-secondary hover:bg-secondary/90 text-dark font-medium py-3 px-4 rounded-lg transition-all flex items-center justify-center">
+                                <i class="fa fa-print mr-2"></i> 3D打印服务
+                            </button>
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-3 px-4 rounded-lg transition-all" id="regenerate-btn">
+                                <i class="fa fa-refresh"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI生成案例 -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-serif font-semibold mb-8 text-center">
+</h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-800/30 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-ai/10 transition-all">
+                        <div class="h-48 bg-gray-900 flex items-center justify-center">
+                            <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/3f941176d3eb43a68172ede0c02d26c9~tplv-a9rns2rl98-image.image?rcl=202508162128141BEEBED644E02EB66C09&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1755955698&amp;x-signature=d9ng9PNAQXNXzY6s4jOQmpOTbYM%3D" alt="湘绣风格书签" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-semibold mb-2">湘绣风格书签</h4>
+                            <p class="text-gray-400 text-sm mb-3">基于湘绣花鸟纹样生成的现代书签设计</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-ai/20 text-ai px-2 py-1 rounded-full">湘绣元素</span>
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800/30 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-ai/10 transition-all">
+                        <div class="h-48 bg-gray-900 flex items-center justify-center">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/5d0ae8a3c23f4ba6a1c6f3536fcf02f6~tplv-a9rns2rl98-image.image?rcl=20250816212915C2C3528778157FA20A32&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1755955759&amp;x-signature=PZpy%2BAtzyZPrnUzRohgEsmQkUI4%3D" alt="醴陵瓷茶具套装" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-semibold mb-2">醴陵瓷茶具套装</h4>
+                            <p class="text-gray-400 text-sm mb-3">融合龙舟图案的醴陵釉下五彩瓷设计</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-ai/20 text-ai px-2 py-1 rounded-full">醴陵瓷元素</span>
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800/30 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-ai/10 transition-all">
+                        <div class="h-48 bg-gray-900 flex items-center justify-center">
+                            <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c723350d3c9b46db97d64dd57aa6c271~tplv-a9rns2rl98-image.image?rcl=2025081621302272794A31580973374111&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1755955826&amp;x-signature=c6DS8Qx38O7ulQ3jTIuqbHTjgdw%3D" alt="苗族银饰项链" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5">
+                            <h4 class="text-lg font-semibold mb-2">苗族银饰项链</h4>
+                            <p class="text-gray-400 text-sm mb-3">基于苗族银饰纹样的现代首饰设计</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs bg-ai/20 text-ai px-2 py-1 rounded-full">苗族银饰元素</span>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 参观体验 -->
+    <section id="visit" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">参观与体验</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    亲身体验湖南非遗的独特魅力，感受传统文化的博大精深
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 体验点1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/819ec8f506ae0a4c4283da80006ae72c" alt="湖南省非物质文化遗产展示馆" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">湖南省非物质文化遗产展示馆</h4>
+                        <p class="text-gray-600 mb-4">
+                            位于长沙市，是展示湖南非遗的重要窗口，馆内展示了湖南各地的非遗项目和传承人作品。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm mb-4">
+                            <i class="fa fa-map-marker mr-2"></i>
+                            <span>长沙市天心区杉木冲西路</span>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- 体验点2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/38c3d12956659ae6660c77e6c26a191a" alt="湘绣博物馆" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">湘绣博物馆</h4>
+                        <p class="text-gray-600 mb-4">
+                            位于长沙市，馆内收藏了大量历代湘绣珍品，游客可以近距离欣赏湘绣艺术的精湛技艺。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm mb-4">
+                            <i class="fa fa-map-marker mr-2"></i>
+                            <span>长沙市芙蓉区车站北路</span>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- 体验点3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://p3-search.byteimg.com/obj/labis/ee76959812d8c9bbb5ccb5e687657fa4" alt="醴陵陶瓷谷" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2">醴陵陶瓷谷</h4>
+                        <p class="text-gray-600 mb-4">
+                            集中展示醴陵釉下五彩瓷的历史与文化，游客可以参与陶瓷制作体验，感受陶瓷艺术魅力。
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm mb-4">
+                            <i class="fa fa-map-marker mr-2"></i>
+                            <span>株洲市醴陵市凤凰大道</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold mb-6">湖南非遗</h3>
+                    <p class="text-gray-400 mb-6">
+                        传承千年文脉，守护文化根魂，让湖南非物质文化遗产在新时代焕发新的生机。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-qq"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-green-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-wechat"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">非遗介绍</a></li>
+                        <li><a href="#categories" class="text-gray-400 hover:text-white transition-colors">非遗分类</a></li>
+                        <li><a href="湖南非遗项目.html#projects" class="text-gray-400 hover:text-white transition-colors">代表项目</a></li>
+                        <li><a href="#ai-generator" class="text-gray-400 hover:text-white transition-colors">AI文创生成</a></li>
+                        <li><a href="#visit" class="text-gray-400 hover:text-white transition-colors">参观体验</a></li>
+                    </ul>
+                </div>
+                
+<!-- 删除了相关资源部分 -->
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">湖南省长沙市</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-500 text-center text-sm">
+                
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 invisible z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-dark/90', 'bg-blur', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+                
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.remove('bg-dark/90', 'bg-blur', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+                
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        menuBtn.addEventListener('click', function() {
+            if (menuOpen) {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+            }
+            menuOpen = !menuOpen;
+        });
+        
+        // 关闭移动菜单当点击菜单项
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                menuOpen = false;
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 非遗分类统计图表
+        const ctx = document.getElementById('heritageChart').getContext('2d');
+        const heritageChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['传统戏剧', '传统音乐', '传统舞蹈', '传统手工艺', '民俗活动', '曲艺', '传统医药'],
+                datasets: [{
+                    label: '国家级非遗项目数量',
+                    data: [28, 22, 18, 31, 16, 12, 10],
+                    backgroundColor: [
+                        'rgba(196, 30, 58, 0.8)',
+                        'rgba(196, 30, 58, 0.7)',
+                        'rgba(196, 30, 58, 0.6)',
+                        'rgba(196, 30, 58, 0.5)',
+                        'rgba(196, 30, 58, 0.4)',
+                        'rgba(196, 30, 58, 0.3)',
+                        'rgba(196, 30, 58, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(196, 30, 58, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // AI生成器功能
+        const generateBtn = document.getElementById('generate-btn');
+        const regenerateBtn = document.getElementById('regenerate-btn');
+        const initialState = document.getElementById('initial-state');
+        const loadingState = document.getElementById('loading-state');
+        const resultState = document.getElementById('result-state');
+        const resultStatus = document.getElementById('result-status');
+        const descriptionInput = document.getElementById('description');
+        const examplePrompts = document.querySelectorAll('.example-prompt');
+        
+        // 示例提示点击事件
+        examplePrompts.forEach(prompt => {
+            prompt.addEventListener('click', function() {
+                descriptionInput.value = this.textContent;
+            });
+        });
+        
+        // 生成按钮点击事件
+        function startGeneration() {
+            // 验证输入
+            const selectedStyle = document.querySelector('input[name="heritage-style"]:checked').value;
+            const productType = document.getElementById('product-type').value;
+            const description = descriptionInput.value.trim();
+            
+            if (!description) {
+                alert('请描述您想要的文创产品');
+                return;
+            }
+            
+            // 显示加载状态
+            initialState.classList.add('hidden');
+            resultState.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            resultStatus.textContent = `正在生成${selectedStyle}风格的${productType}...`;
+            
+            // 模拟AI生成过程
+            setTimeout(() => {
+                loadingState.classList.add('hidden');
+                resultState.classList.remove('hidden');
+                resultStatus.textContent = `生成成功：${selectedStyle}风格的${productType}`;
+                
+                // 初始化3D模型
+                init3DModel();
+            }, 3000); // 3秒后显示结果
+        }
+        
+        generateBtn.addEventListener('click', startGeneration);
+        regenerateBtn.addEventListener('click', startGeneration);
+        
+        // 3D模型预览
+        let scene, camera, renderer, controls;
+        let model;
+        
+        function init3DModel() {
+            // 清除可能存在的旧场景
+            const container = document.getElementById('model-container');
+            while (container.firstChild) {
+                container.removeChild(container.firstChild);
+            }
+            
+            // 创建场景
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a1a);
+            
+            // 创建相机
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // 创建渲染器
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            // 添加环境光
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            // 添加平行光
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+            
+            // 创建一个简单的3D模型作为示例（实际项目中会加载生成的模型）
+            const geometry = new THREE.TorusKnotGeometry(1, 0.4, 100, 16);
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x3B82F6,
+                metalness: 0.7,
+                roughness: 0.3
+            });
+            model = new THREE.Mesh(geometry, material);
+            scene.add(model);
+            
+            // 添加控制器
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.25;
+            
+            // 窗口大小变化时调整
+            window.addEventListener('resize', onWindowResize);
+            
+            // 动画循环
+            function animate() {
+                requestAnimationFrame(animate);
+                model.rotation.y += 0.005;
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // 绑定控制按钮事件
+            document.getElementById('rotate-model').addEventListener('click', function() {
+                model.rotation.y += Math.PI / 2;
+            });
+            
+            document.getElementById('zoom-in').addEventListener('click', function() {
+                camera.position.z = Math.max(1, camera.position.z - 1);
+            });
+            
+            document.getElementById('zoom-out').addEventListener('click', function() {
+                camera.position.z = Math.min(20, camera.position.z + 1);
+            });
+        }
+        
+        // 窗口大小调整
+        function onWindowResize() {
+            const container = document.getElementById('model-container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+        
+        // 滚动动画
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+
+</body></html>
+    

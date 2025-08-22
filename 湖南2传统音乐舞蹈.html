@@ -1,0 +1,603 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖南传统音乐舞蹈 - 湖南非遗文化</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A', // 中国红作为主色调
+                        secondary: '#D4AF37', // 金色作为辅助色
+                        accent: '#8B4513', // 棕色作为强调色
+                        dark: '#2D2926', // 深棕色作为深色
+                        light: '#F9F5F1', // 米色作为浅色背景
+                        ai: '#3B82F6', // AI功能相关的蓝色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .gradient-overlay {
+                background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+            }
+            .music-card-hover {
+                transition: all 0.3s ease;
+            }
+            .music-card-hover:hover {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* 全局样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #F9F5F1;
+        }
+        
+        /* 自定义动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+    
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+
+<body class="font-sans text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-dark/90 bg-blur shadow-lg">
+        <nav class="py-4 px-6 md:px-12 flex justify-between items-center">
+            <a href="首页.html" class="flex items-center space-x-2">
+                <span class="text-2xl text-white text-shadow font-serif font-bold">湖南非遗</span>
+                <span class="hidden md:inline-block bg-ai/90 text-white text-xs px-2 py-1 rounded-full">AI文创</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors text-shadow">首页</a>
+                <a href="首页.html#about" class="text-white hover:text-secondary transition-colors text-shadow">非遗介绍</a>
+                <a href="首页.html#categories" class="text-white hover:text-secondary transition-colors text-shadow">非遗分类</a>
+                <a href="首页.html#projects" class="text-white hover:text-secondary transition-colors text-shadow">代表项目</a>
+                <a href="首页.html#ai-generator" class="text-white hover:text-secondary transition-colors text-shadow font-medium">AI文创生成</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-white text-2xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-dark/95 bg-blur hidden">
+            <div class="flex flex-col space-y-4 p-6">
+                <a href="首页.html" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">首页</a>
+                <a href="首页.html#about" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">非遗介绍</a>
+                <a href="首页.html#categories" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">非遗分类</a>
+                <a href="首页.html#projects" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700">代表项目</a>
+                <a href="首页.html#ai-generator" class="text-white hover:text-secondary transition-colors py-2 border-b border-gray-700 font-medium">AI文创生成</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="relative pt-24 pb-16 md:py-32 bg-dark overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-search.byteimg.com/obj/labis/7a93316036e9f6bcc30e69025b5186a2" alt="湖南传统音乐舞蹈表演" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark/90 to-dark/60"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <a href="首页.html" class="inline-flex items-center text-secondary hover:text-white transition-colors mb-6">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+                <h1 class="text-[clamp(2rem,6vw,4rem)] font-serif font-bold text-white text-shadow mb-6">
+                    湖南传统音乐舞蹈
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-200 mb-8 max-w-2xl">
+                    湖南传统音乐舞蹈是湖湘文化的鲜活载体，展现了湖南各族人民的生活情感与艺术创造力
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-music text-secondary mr-2"></i>
+                        <span class="text-white">多彩乐舞</span>
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-users text-secondary mr-2"></i>
+                        <span class="text-white">多民族特色</span>
+                    </div>
+                    <div class="flex items-center bg-white/10 px-4 py-2 rounded-full">
+                        <i class="fa fa-heart text-secondary mr-2"></i>
+                        <span class="text-white">情感表达</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 音乐舞蹈概述 -->
+    <section class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-serif font-bold text-dark mb-6">声情并茂的艺术表达</h2>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南传统音乐舞蹈历史悠久，形式多样，既有汉族的民间歌舞，也有土家族、苗族、侗族等少数民族的特色乐舞。这些音乐舞蹈源于生活，反映了湖南人民的生产劳动、节庆习俗和情感世界。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        从激昂的土家族打溜子到欢快的苗族鼓舞，从和谐的侗族大歌到优美的瑶族长鼓舞，湖南传统音乐舞蹈以其鲜明的民族特色和浓郁的生活气息，成为中国民族民间艺术的重要组成部分。
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-music text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-bold text-dark">丰富乐种</div>
+                                <div class="text-gray-600">多样的音乐形式</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-male text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xl font-bold text-dark">动感舞姿</div>
+                                <div class="text-gray-600">富有表现力的动作</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://p3-search.byteimg.com/obj/labis/7a93316036e9f6bcc30e69025b5186a2" alt="湖南传统舞蹈表演" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg hidden md:block">
+                        <div class="text-sm text-gray-500">民族乐舞</div>
+                        <div class="text-3xl font-bold text-primary">20+种</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要音乐舞蹈种类 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">代表性传统音乐舞蹈</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统音乐舞蹈种类丰富，其中土家族打溜子、苗族鼓舞、侗族大歌等享誉中外
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 乐舞1 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg music-card-hover">
+                    <div class="h-56 overflow-hidden">
+    <img src="https://img2.baidu.com/it/u=4256312123,4254546889&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="土家族打溜子" class="w-full h-full object-cover">
+</div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">土家族打溜子</h3>
+                        <p class="text-gray-600 mb-4">
+                            打溜子是土家族独特的民间打击乐，由四人演奏马锣、大锣、头钹、二钹四种乐器，通过不同的节奏组合和音色变化，模拟自然界的声音和生活场景，表现力极为丰富。
+                        </p>
+                        <p class="text-gray-600">
+                            打溜子多用于婚丧嫁娶、年节庆典等场合，2006年被列入第一批国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 乐舞2 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg music-card-hover">
+                    <div class="h-56 overflow-hidden">
+    <img src="https://img0.baidu.com/it/u=2465033303,4264457005&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="苗族鼓舞" class="w-full h-full object-cover">
+</div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">苗族鼓舞</h3>
+                        <p class="text-gray-600 mb-4">
+                            苗族鼓舞是湘西苗族最具代表性的民间舞蹈，舞者双手持鼓槌，边击边舞，动作矫健有力，节奏明快多变。根据功能和形式不同，可分为庆年鼓、祭祀鼓、战争鼓等多种类型。
+                        </p>
+                        <p class="text-gray-600">
+                            苗族鼓舞是苗族人民表达情感、传承文化的重要方式，2006年被列入国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 乐舞3 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg music-card-hover">
+                    <div class="h-56 overflow-hidden">
+    <img src="https://img1.baidu.com/it/u=4246905836,4218410628&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="侗族大歌" class="w-full h-full object-cover">
+</div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">人类非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">侗族大歌</h3>
+                        <p class="text-gray-600 mb-4">
+                            侗族大歌是一种多声部、无指挥、无伴奏的民间合唱形式，主要流行于湘黔桂交界的侗族地区。其旋律优美，和声丰富，被誉为"天籁之音"，内容多为歌颂自然、爱情和劳动。
+                        </p>
+                        <p class="text-gray-600">
+                            2009年，侗族大歌被列入联合国教科文组织人类非物质文化遗产代表作名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 乐舞4 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg music-card-hover">
+                    <div class="h-56 overflow-hidden">
+    <img src="https://img1.baidu.com/it/u=4263908403,4262381423&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="瑶族长鼓舞" class="w-full h-full object-cover">
+</div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">瑶族长鼓舞</h3>
+                        <p class="text-gray-600 mb-4">
+                            瑶族长鼓舞是瑶族人民喜爱的传统舞蹈，舞者手持长鼓，边击边舞，动作流畅优美，节奏明快。长鼓多用泡桐木制成，两端粗中间细，绘有精美的瑶族图案。
+                        </p>
+                        <p class="text-gray-600">
+                            长鼓舞多用于祭祀、庆典等场合，2008年被列入国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 乐舞5 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg music-card-hover">
+                    <div class="h-56 overflow-hidden">
+    <img src="https://img0.baidu.com/it/u=4258631555,4264006454&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="土家族摆手舞" class="w-full h-full object-cover">
+</div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">国家级非物质文化遗产</span>
+                        <h3 class="text-xl font-bold mb-3">土家族摆手舞</h3>
+                        <p class="text-gray-600 mb-4">
+                            摆手舞是土家族最具代表性的传统舞蹈，多在舍巴日等节日举行，舞者围成圆圈，随着锣鼓声翩翩起舞，动作模仿狩猎、耕作等生产劳动场景，气势恢宏。
+                        </p>
+                        <p class="text-gray-600">
+                            摆手舞集歌、舞、乐于一体，是土家族文化的重要象征，2006年被列入国家级非物质文化遗产名录。
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 乐舞6 -->
+                <div class="bg-light rounded-xl overflow-hidden shadow-lg music-card-hover">
+                    <div class="h-56 overflow-hidden">
+    <img src="https://img0.baidu.com/it/u=4249793017,4261827071&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="湖南民歌" class="w-full h-full object-cover">
+</div>
+                    <div class="p-6">
+                        <span class="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full mb-4">民间音乐瑰宝</span>
+                        <h3 class="text-xl font-bold mb-3">湖南民歌</h3>
+                        <p class="text-gray-600 mb-4">
+                            湖南民歌包括山歌、号子、小调等多种形式，内容丰富，旋律优美，具有浓郁的地方特色。如《浏阳河》《刘海砍樵》等早已家喻户晓，成为湖南文化的重要符号。
+                        </p>
+                        <p class="text-gray-600">
+                            湖南民歌反映了湖南人民的生活情感和精神风貌，是湖湘文化的重要组成部分。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 艺术特色 -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">传统音乐舞蹈的艺术特色</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统音乐舞蹈在长期发展中形成了独特的艺术风格和表现形式
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                <div>
+                    <h3 class="text-2xl font-serif font-semibold mb-6 text-dark">音乐特色</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南传统音乐多采用五声音阶，旋律优美动听，节奏明快多变。民族乐器丰富多样，除了常见的锣鼓、笛子、唢呐外，还有土家族的溜子锣、苗族的铜鼓、侗族的牛腿琴等特色乐器。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        声乐方面，既有高亢嘹亮的山歌，也有婉转悠扬的小调，还有多声部的合唱如侗族大歌，展现了湖南人民丰富的音乐创造力。
+                    </p>
+                    <div class="bg-white p-5 rounded-lg shadow-md">
+                        <div class="flex items-start">
+                            <div class="text-primary text-2xl mr-4 mt-1">
+                                <i class="fa fa-quote-left"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-700 italic">
+                                    "湖南的山歌唱出了山水的灵秀，湖南的舞蹈跳出了民族的豪情，这里的每一个音符、每一个动作都充满了生命力。"
+                                </p>
+                                <p class="text-gray-500 mt-3">— 音乐家 谭盾</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://p3-search.byteimg.com/obj/labis/38c3d12956659ae6660c77e6c26a191a" alt="传统音乐表演" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <img src="https://p3-search.byteimg.com/obj/labis/819ec8f506ae0a4c4283da80006ae72c" alt="传统舞蹈表演" class="w-full h-auto rounded-lg shadow-xl">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h3 class="text-2xl font-serif font-semibold mb-6 text-dark">舞蹈特色</h3>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        湖南传统舞蹈动作多源于生产劳动和生活习俗，具有鲜明的模仿性和叙事性。舞蹈形式多样，既有单人舞、双人舞，也有集体舞，其中集体舞最为常见，如土家族摆手舞、苗族接龙舞等。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        舞蹈服装和道具也极具特色，如苗族鼓舞的银饰盛装、瑶族长鼓舞的长鼓等，都为舞蹈增添了浓郁的民族色彩和视觉冲击力。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-music"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">乐舞结合</h4>
+                            <p class="text-gray-600 text-sm">音乐与舞蹈完美融合</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-users"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">集体参与</h4>
+                            <p class="text-gray-600 text-sm">强调群体协作</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-paint-brush"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">服饰华丽</h4>
+                            <p class="text-gray-600 text-sm">精美民族服装</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm text-center">
+                            <div class="text-primary text-3xl mb-2">
+                                <i class="fa fa-heartbeat"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">情感真挚</h4>
+                            <p class="text-gray-600 text-sm">表达真实生活情感</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 现代传承 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-serif font-bold text-dark mb-4">传统音乐舞蹈的现代传承</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    湖南传统音乐舞蹈在当代得到了积极的保护和传承，焕发新的生机与活力
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/210/800/600" alt="校园传承" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-graduation-cap text-ai text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">校园传承</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            许多学校将传统音乐舞蹈引入课堂，开设兴趣班和社团，培养青少年对传统艺术的兴趣，让年轻一代了解和传承本土文化。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/211/800/600" alt="舞台创新" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-theater-masks text-ai text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">舞台创新</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            艺术家们对传统音乐舞蹈进行创新改编，融入现代艺术元素，创作出既保留传统韵味又符合现代审美的舞台作品，受到广泛欢迎。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/212/800/600" alt="数字传播" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <i class="fa fa-video-camera text-ai text-xl mr-3"></i>
+                            <h3 class="text-xl font-semibold">数字传播</h3>
+                        </div>
+                        <p class="text-gray-600">
+                            通过短视频平台、在线直播等新媒体形式，让传统音乐舞蹈走向更广阔的舞台，吸引了大量年轻观众的关注和喜爱。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <!-- "观看表演体验"链接已删除 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold mb-6">湖南非遗</h3>
+                    <p class="text-gray-400 mb-6">
+                        传承千年文脉，守护文化根魂，让湖南非物质文化遗产在新时代焕发新的生机。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-primary rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-wechat"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa fa-qq"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="首页.html" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="首页.html#about" class="text-gray-400 hover:text-white transition-colors">非遗介绍</a></li>
+                        <li><a href="首页.html#categories" class="text-gray-400 hover:text-white transition-colors">非遗分类</a></li>
+                        <li><a href="首页.html#projects" class="text-gray-400 hover:text-white transition-colors">代表项目</a></li>
+                        <li><a href="首页.html#ai-generator" class="text-gray-400 hover:text-white transition-colors">AI文创生成</a></li>
+                        <li><a href="首页.html#visit" class="text-gray-400 hover:text-white transition-colors">参观体验</a></li>
+                    </ul>
+                </div>
+                
+
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">湖南省长沙市</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all opacity-0 invisible z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        menuBtn.addEventListener('click', function() {
+            if (menuOpen) {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+            }
+            menuOpen = !menuOpen;
+        });
+        
+        // 关闭移动菜单当点击菜单项
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                menuOpen = false;
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('section > div > div');
+            
+            fadeElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('animate-fadeIn');
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>
